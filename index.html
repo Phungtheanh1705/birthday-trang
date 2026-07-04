@@ -1,0 +1,725 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Chúc mừng sinh nhật Chị Trang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#FFF8F2;--blush:#F3D2CE;--rose:#D98B8B;--rose-deep:#C06B6B;--gold:#C9A570;--ink:#4A332E;--ink-soft:#8A6A63;--leaf:#7F9A7A;--sky:#8BA9B7;}
+    *{box-sizing:border-box;margin:0;padding:0;touch-action:manipulation} html{scroll-behavior:smooth}
+    body{font-family:'Quicksand',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px 90px;position:relative;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+    
+    .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+    .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;transition:transform 0.5s ease-out;animation:drift 18s ease-in-out infinite}.blob.b1{width:340px;height:340px;background:var(--blush);top:-80px;left:-80px}.blob.b2{width:300px;height:300px;background:#EADFD6;bottom:-100px;right:-60px;animation-delay:4s}.blob.b3{width:260px;height:260px;background:rgba(127,154,122,.32);top:40%;left:60%;animation-delay:8s}@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.08)}66%{transform:translate(-20px,25px) scale(.95)}}
+    .hearts{position:fixed;inset:0;pointer-events:none;z-index:1}.heart{position:absolute;bottom:-30px;opacity:0;animation:floatUp linear infinite}@keyframes floatUp{0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}10%{opacity:.55}90%{opacity:.4}100%{transform:translateY(-115vh) translateX(24px) rotate(25deg);opacity:0}}
+    
+    .tap-heart{position:fixed;z-index:99;pointer-events:none;font-size:24px;animation:burstOut 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards}@keyframes burstOut{0%{transform:translate(-50%,-50%) scale(0.3) rotate(0deg);opacity:1}100%{transform:translate(calc(-50% + var(--vx)),calc(-50% + var(--vy))) scale(1.4) rotate(var(--rot));opacity:0}}
+   
+    .music-toggle{display:flex;position:fixed;top:16px;right:16px;z-index:99;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--blush);align-items:center;justify-content:center;color:var(--rose);font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(74,51,46,0.1);transition:all 0.3s ease}
+    .music-toggle.on{animation:spin 4s linear infinite;background:var(--blush);color:#fff}
+    @keyframes spin{to{transform:rotate(360deg)}}
+   
+    .stage{position:relative;z-index:2;width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;text-align:center}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:14px;opacity:0;animation:riseIn .8s ease forwards .1s}h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(30px,8vw,42px);line-height:1.2;color:var(--ink);margin-bottom:10px;opacity:0;animation:riseIn .8s ease forwards .3s}h1 span{color:var(--rose);font-style:normal;font-weight:600}.subtitle{font-size:14.5px;color:var(--ink-soft);margin-bottom:34px;opacity:0;animation:riseIn .8s ease forwards .5s}@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    
+    #candleStage{display:flex;flex-direction:column;align-items:center}.candle-wrap{position:relative;width:250px;height:265px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}.cake-base{position:absolute;bottom:0;width:210px;height:68px;background:linear-gradient(180deg,var(--rose) 0%,var(--rose-deep) 100%);border-radius:14px 14px 42px 42px/14px 14px 20px 20px;box-shadow:0 14px 34px rgba(74,51,46,.22)}.cake-base:before{content:"";position:absolute;top:-10px;left:0;right:0;height:22px;background:var(--cream);border-radius:50%/16px}.cake-base:after{content:"";position:absolute;top:-2px;left:10px;right:10px;height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 20px);border-radius:8px;opacity:.65}
+    
+    .candle{position:absolute;bottom:62px;width:44px;height:116px;border:0;background:transparent;cursor:pointer;transition:transform 0.2s ease;-webkit-tap-highlight-color:transparent}.candle:active{transform:scale(1.15)}.candle[data-candle="1"]{left:62px;transform:rotate(-5deg)}.candle[data-candle="2"]{left:103px;bottom:70px}.candle[data-candle="3"]{left:144px;transform:rotate(5deg)}.candle-stick{position:absolute;bottom:0;left:50%;width:13px;height:82px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--gold) 0 9px,#B8925A 9px 18px);border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.15)}.wick{position:absolute;bottom:80px;left:50%;width:3px;height:11px;transform:translateX(-50%);background:#3a2a12;border-radius:2px}.flame{position:absolute;bottom:88px;left:50%;width:19px;height:30px;transform:translateX(-50%);background:radial-gradient(circle at 50% 70%,#FFF3D6 0%,var(--gold) 45%,var(--rose) 90%);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform-origin:bottom center;animation:flicker 1.3s ease-in-out infinite;box-shadow:0 0 22px 6px rgba(201,165,112,.5);transition:opacity .4s ease,scale .4s ease}@keyframes flicker{0%,100%{transform:translateX(-50%) scaleY(1) rotate(-2deg)}50%{transform:translateX(-50%) scaleY(1.08) rotate(2deg)}}.candle.out .flame{opacity:0;scale:1 .2}.candle.out{cursor:default}.smoke{position:absolute;bottom:112px;left:50%;width:6px;height:6px;background:rgba(138,106,99,.4);border-radius:50%;opacity:0;pointer-events:none}.smoke.rise{animation:smokeRise 1.6s ease-out forwards}@keyframes smokeRise{0%{opacity:.6;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(8px,-55px) scale(3)}}.hint{font-size:13px;color:var(--ink-soft);animation:pulseHint 2s ease-in-out infinite}@keyframes pulseHint{0%,100%{opacity:.55}50%{opacity:1}}#candleStage.done{animation:shrinkOut .6s ease forwards}@keyframes shrinkOut{to{opacity:0;transform:scale(.85) translateY(-10px);max-height:0;margin:0}}
+    
+    #photoStage{display:none;flex-direction:column;align-items:center;opacity:0;transform:scale(.9);width:100%}#photoStage.show{display:flex;animation:popIn .7s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes popIn{to{opacity:1;transform:scale(1)}}.frame-wrap{position:relative;width:min(100%,270px);margin-bottom:18px}.sparkle{position:absolute;font-size:16px;opacity:0;animation:sparklePop 1.8s ease-in-out infinite;z-index:3}@keyframes sparklePop{0%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(15deg)}}.ribbon{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg);font-size:22px;z-index:4}.gallery-shell{position:relative;width:100%}.frame{background:#fff;padding:14px 14px 44px;border-radius:4px;box-shadow:0 20px 44px rgba(74,51,46,.2),0 2px 8px rgba(74,51,46,.1);transform:rotate(-3deg) perspective(600px);transition:all .3s cubic-bezier(0.175, 0.885, 0.32, 1.275)}.frame:hover{transform:rotate(0) scale(1.03) perspective(600px) rotateY(3deg);box-shadow:0 26px 54px rgba(74,51,46,.26)}.frame img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:2px;background:linear-gradient(135deg,var(--blush),#EADFD6);opacity:1;transition:opacity .35s ease}.frame img.fade-out{opacity:0}
+    
+    .gallery-btn{display:none !important}
+    .frame .caption{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--ink-soft);text-align:center;margin-top:10px;min-height:18px}.gallery-dots{display:flex;justify-content:center;gap:7px;min-height:12px;margin:4px 0 24px}.gallery-dot{width:8px;height:8px;border:0;border-radius:50%;background:rgba(138,106,99,.28);cursor:default;transition:all 0.25s ease}.gallery-dot.active{background:var(--rose);transform:scale(1.35)}
+    
+    .letter-toggle,.wish-button,.games-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--rose);color:#fff;border:0;padding:13px 24px;border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 10px 24px rgba(217,139,139,.4);transition:transform .15s ease,box-shadow .15s ease,background .2s ease;-webkit-tap-highlight-color:transparent}.letter-toggle:hover,.wish-button:hover,.games-toggle:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(217,139,139,.5)}.letter-card{margin-top:22px;width:100%;background:#fff;border-radius:18px;padding:30px 26px;box-shadow:0 20px 50px rgba(74,51,46,.14);border:1px solid rgba(201,165,112,.25);opacity:0;max-height:0;overflow:hidden;transition:opacity .6s ease,max-height .9s ease,margin .6s ease;text-align:left}.letter-card.show{opacity:1;max-height:3000px}.letter-card .to{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--rose);margin-bottom:14px}.letter-card p{font-size:15px;line-height:1.85;color:var(--ink);margin-bottom:12px;min-height:1.85em}.letter-card .signoff{margin-top:16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--gold);text-align:right;opacity:0;transition:opacity .6s ease}.letter-card .signoff.show{opacity:1}.cursor-blink{display:inline-block;width:2px;height:1em;background:var(--rose);vertical-align:text-bottom;animation:blink .9s step-end infinite}@keyframes blink{50%{opacity:0}}
+    
+    .wish-box{margin-top:24px;border-top:1px solid rgba(201,165,112,.24);padding-top:20px;display:none;opacity:0;transform:translateY(10px)}.wish-box.show{display:block;animation:riseIn .6s ease forwards}.wish-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--rose);margin-bottom:8px}.wish-row{display:flex;gap:10px;align-items:center}
+    
+    .wish-row input{-webkit-appearance:none;flex:1;min-width:0;border:1px solid rgba(201,165,112,.38);border-radius:999px;padding:12px 16px;font-family:'Quicksand',sans-serif;font-size:16px;color:var(--ink);outline:none;background:#FFFDFC}
+    .wish-row input:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(217,139,139,.16)}.wish-button{flex:0 0 auto;padding-inline:18px;background:var(--leaf);box-shadow:0 10px 24px rgba(127,154,122,.32)}
+    
+    .wish-star{position:fixed;z-index:95;max-width:min(320px,80vw);color:#fff;background:rgba(74,51,46,.88);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:10px 16px;text-align:center;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,0.15);animation:wishFly 4.5s cubic-bezier(0.25, 1, 0.5, 1) forwards}.tiny-star{position:fixed;z-index:94;color:#FFF3D6;pointer-events:none;animation:tinyStar 1.8s ease-out forwards}@keyframes wishFly{0%{opacity:0;transform:translate(-50%,0) scale(.85)}12%,80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62vh) scale(1.08)}}@keyframes tinyStar{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.4) rotate(90deg)}}
+    
+    .footer-note{margin-top:30px;font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em;opacity:.7}.back-top{position:fixed;bottom:22px;right:22px;z-index:10;display:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--rose);color:#fff;border:0;font-size:18px;cursor:pointer;box-shadow:0 10px 24px rgba(217,139,139,.4);transition:transform .15s ease,opacity .3s ease;opacity:0;-webkit-tap-highlight-color:transparent}.back-top.show{display:flex;opacity:1}.back-top:hover{transform:translateY(-2px)}
+   
+    /* ===== HỆ THỐNG TRÒ CHƠI ===== */
+    .games-toggle{margin-top:14px;background:var(--sky);box-shadow:0 10px 24px rgba(139,169,183,.4);}
+    .games-card{margin-top:22px;width:100%;background:#fff;border-radius:18px;padding:24px 12px;box-shadow:0 20px 50px rgba(74,51,46,.14);border:1px solid rgba(201,165,112,.25);display:none;opacity:0;max-height:0;overflow:hidden;transition:opacity .4s ease,max-height .6s ease;text-align:center}
+    .games-card.show{display:block;opacity:1;max-height:3000px}
+    .games-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--rose);margin-bottom:14px}
+    
+    .game-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px}
+    .game-tab{background:var(--cream);border:1px solid rgba(201,165,112,.35);color:var(--ink-soft);padding:8px 2px;border-radius:10px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:11px;cursor:pointer;transition:all .2s ease}
+    .game-tab.active{background:var(--rose);color:#fff;border-color:var(--rose);box-shadow:0 4px 10px rgba(217,139,139,.3)}
+    
+    .game-panel{display:none}
+    .game-panel.active{display:block;animation:riseIn .4s ease}
+    .game-meta{display:flex;justify-content:center;gap:12px;font-size:13px;color:var(--ink-soft);margin-bottom:12px;font-weight:600;flex-wrap:wrap}
+    .game-meta b{color:var(--rose)}
+    .game-btn{background:var(--rose);color:#fff;border:0;padding:10px 24px;border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 16px rgba(217,139,139,.3);transition:all .1s ease;margin-top:4px}
+    .game-btn:disabled{opacity:.4;cursor:default}
+
+    /* 1. FRUIT NINJA */
+    .ninja-field{position:relative;width:100%;height:220px;background:#140d0c;border-radius:14px;overflow:hidden;margin-bottom:10px;border:2px solid var(--gold);touch-action:none}
+    .ninja-fruit{position:absolute;font-size:34px;user-select:none;animation:fruitFly 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;transform-origin:center;z-index:2}
+    @keyframes fruitFly{0%{bottom:-50px;transform:scale(1) rotate(0deg)}50%{bottom:150px;transform:scale(1.1) rotate(180deg)}100%{bottom:-50px;transform:scale(0.8) rotate(360deg)}}
+    .fruit-half{position:absolute;font-size:34px;pointer-events:none;animation:halfExplode 0.6s ease-out forwards;z-index:1}
+    @keyframes halfExplode{to{transform:translate(var(--mx), var(--my)) rotate(var(--mr));opacity:0}}
+    .ninja-lives{color:#D98B8B;letter-spacing:2px;font-size:14px}
+    .slash-canvas{position:absolute;inset:0;pointer-events:none;z-index:10;width:100%;height:100%}
+
+    /* 2. MEMORY GAME */
+    .memo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:280px;margin:0 auto 12px}
+    .memo-card{aspect-ratio:1;background:var(--blush);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;color:transparent;cursor:pointer;transition:transform 0.3s, background 0.3s;box-shadow:0 4px 8px rgba(0,0,0,0.05)}
+    .memo-card.flipped{color:var(--ink);background:#fff;transform:rotateY(180deg);border:1px solid var(--rose)}
+    .memo-card.matched{background:var(--leaf);color:#fff;pointer-events:none}
+
+    /* 3. LUCKY GIFT */
+    .gift-container{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px auto;max-width:260px}
+    .gift-box{font-size:42px;cursor:pointer;transition:transform 0.2s;text-align:center}
+    .gift-box:hover{transform:scale(1.15);animation:wobble 0.5s ease infinite}
+    @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+    .gift-result{font-size:14px;font-weight:700;color:var(--rose-deep);min-height:38px;margin-top:10px;padding-inline:10px;line-height:1.4}
+
+    /* 4. CATCH RABBIT */
+    .rabbit-field{position:relative;width:100%;height:220px;background:linear-gradient(to bottom, #FFF0EC, #FFFDFC);border-radius:14px;overflow:hidden;margin-bottom:10px;border:1px solid var(--blush);touch-action:none}
+    .rabbit-basket{position:absolute;bottom:8px;left:50%;width:65px;height:24px;background:var(--gold);border-radius:0 0 14px 14px;transform:translateX(-50%);box-shadow:0 4px 8px rgba(0,0,0,0.15);transition:left 0.08s ease-out;z-index:5}
+    .rabbit-basket::before{content:"🧺";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:22px}
+    .falling-rabbit{position:absolute;font-size:26px;animation:rabbitFall linear forwards;z-index:2}
+    @keyframes rabbitFall{to{top:230px}}
+
+    /* 5. WHACK */
+    .whack-field{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:300px;height:220px;background:#EADFD6;border-radius:14px;padding:12px;margin:0 auto 10px;border:2px solid var(--gold)}
+    .whack-hole{position:relative;background:#b39b82;border-radius:50%;box-shadow:inset 0 6px 12px rgba(0,0,0,0.3);overflow:hidden;aspect-ratio:1.3}
+    .whack-mole{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:32px;cursor:pointer;transition:top 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.15);user-select:none}
+    .whack-mole.up{top:10%}
+
+    /* 6. BALLOON */
+    .balloon-field{position:relative;width:100%;height:220px;background:linear-gradient(to bottom, #1d2b44, #3b5998);border-radius:14px;overflow:hidden;margin-bottom:10px;border:2px solid var(--sky);touch-action:none}
+    .balloon{position:absolute;font-size:32px;cursor:pointer;animation:balloonUp var(--speed) linear forwards;user-select:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2))}
+    @keyframes balloonUp{0%{bottom:-50px;transform:translateX(0)}50%{transform:translateX(var(--drift))}100%{bottom:240px;transform:translateX(0)}}
+    .balloon-wish-fly{position:absolute;color:#fff;background:rgba(217,139,139,0.95);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;pointer-events:none;animation:wishFlySky 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;white-space:nowrap;z-index:20;border:1px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,0.2)}
+    @keyframes wishFlySky{0%{opacity:0;transform:translate(-50%, 0) scale(0.8)}15%{opacity:1;transform:translate(-50%, -20px) scale(1)}100%{opacity:0;transform:translate(-50%, -190px) scale(1.05)}}
+
+    .cursor-sparkle{position:fixed;z-index:98;pointer-events:none;font-size:14px;transform:translate(-50%,-50%);animation:sparkleFade .9s ease forwards}
+    @keyframes sparkleFade{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3) translateY(-16px)}}
+    @media (max-width:420px){body{padding-inline:16px}.wish-row{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="hearts" id="hearts"></div>
+<button class="music-toggle" id="musicToggle" type="button">♪</button>
+<audio id="bgMusic" loop preload="auto" autoplay></audio>
+ 
+<div class="stage">
+  <div class="eyebrow">Gửi đến Hoàng Ngọc Thu Trang</div>
+  <h1>Chúc mừng sinh nhật<br><span>Chị Trang 🤍</span></h1>
+  <p class="subtitle">Nhắm mắt lại, ước một điều, rồi chạm lần lượt vào 3 ngọn nến nhé.</p>
+  
+  <div id="candleStage">
+    <div class="candle-wrap" id="candleWrap">
+      <div class="cake-base"></div>
+      <button class="candle" type="button" data-candle="1"><span class="candle-stick"></span><span class="wick"></span><span class="flame"></span></button>
+      <button class="candle" type="button" data-candle="2"><span class="candle-stick"></span><span class="wick"></span><span class="flame"></span></button>
+      <button class="candle" type="button" data-candle="3"><span class="candle-stick"></span><span class="wick"></span><span class="flame"></span></button>
+    </div>
+    <div class="hint" id="hint">Chạm để thổi nến đầu tiên</div>
+  </div>
+
+  <div id="photoStage">
+    <div class="frame-wrap">
+      <div class="ribbon">🎀</div><div class="sparkle" style="top:-6px;left:-14px">✨</div><div class="sparkle" style="bottom:20px;right:-16px;animation-delay:.6s">💫</div><div class="sparkle" style="top:40%;left:-20px;animation-delay:1.1s">⭐</div>
+      <div class="gallery-shell" id="galleryShell">
+        <div class="frame"><img id="photo" src="images/thutrang.jpg" alt="Ảnh Thu Trang"><div class="caption" id="photoCaption">Một trong những người tốt đẹp nhất</div></div>
+      </div>
+    </div>
+    <div class="gallery-dots" id="galleryDots"></div>
+    
+    <button class="letter-toggle" id="toggleBtn" type="button">💌 Mở thư chúc từ Thế Anh</button>
+    
+    <div class="letter-card" id="letterCard">
+      <div class="to">Gửi chị Trang,</div><p id="p1"></p><p id="p2"></p><p id="p3"></p><div class="signoff" id="signoff">- Thế Anh</div>
+      <div class="wish-box" id="wishBox"><div class="wish-title">Gửi một điều ước lên trời</div><div class="wish-row"><input id="wishInput" type="text" maxlength="80" placeholder="Viết điều ước của Trang ở đây..."><button class="wish-button" id="wishBtn" type="button">Thả</button></div></div>
+    </div>
+
+    <button class="games-toggle" id="gamesToggleBtn" type="button">🎮 Khu vui chơi sinh nhật</button>
+    
+    <div class="games-card" id="gamesCard">
+      <div class="games-title">Giải trí tuổi mới ✨</div>
+      <div class="game-tabs">
+        <button class="game-tab active" data-game="ninja">🍓 Ninja</button>
+        <button class="game-tab" data-game="memo">❤️ Memory</button>
+        <button class="game-tab" data-game="gift">🎁 Gift</button>
+        <button class="game-tab" data-game="rabbit">🐰 Rabbit</button>
+        <button class="game-tab" data-game="whack">🧧 Whack</button>
+        <button class="game-tab" data-game="balloon">🎈 Balloon</button>
+      </div>
+
+      <!-- 1. FRUIT NINJA -->
+      <div class="game-panel active" id="panel-ninja">
+        <div class="game-meta">
+          <span>Điểm: <b id="ninjaScore">0</b></span> | 
+          <span>Thời gian: <b id="ninjaTime">20</b>s</span> | 
+          <span class="ninja-lives" id="ninjaLives">❤️❤️❤️</span>
+        </div>
+        <div class="ninja-field" id="ninjaField">
+          <canvas class="slash-canvas" id="slashCanvas"></canvas>
+        </div>
+        <button class="game-btn" id="startNinjaBtn">Bắt đầu chém</button>
+      </div>
+
+      <!-- 2. MEMORY GAME -->
+      <div class="game-panel" id="panel-memo">
+        <div class="game-meta">Cặp trùng: <b id="memoScore">0</b>/6 | Thời gian: <b id="memoTime">30</b>s</div>
+        <div class="memo-grid" id="memoGrid"></div>
+        <button class="game-btn" id="startMemoBtn">Chơi lật hình</button>
+      </div>
+
+      <!-- 3. LUCKY GIFT -->
+      <div class="game-panel" id="panel-gift">
+        <div class="game-meta">Chọn ngẫu nhiên các hộp quà may mắn của Trang nhé!</div>
+        <div class="gift-container">
+          <div class="gift-box" data-idx="0">🎁</div>
+          <div class="gift-box" data-idx="1">🎁</div>
+          <div class="gift-box" data-idx="2">🎁</div>
+          <div class="gift-box" data-idx="3">🎁</div>
+          <div class="gift-box" data-idx="4">🎁</div>
+          <div class="gift-box" data-idx="5">🎁</div>
+        </div>
+        <div class="gift-result" id="giftResult"></div>
+        <button class="game-btn" id="resetGiftBtn" style="display:none">Chọn lại</button>
+      </div>
+
+      <!-- 4. CATCH RABBIT -->
+      <div class="game-panel" id="panel-rabbit">
+        <div class="game-meta">Thỏ hứng: <b id="rabbitScore">0</b> | Thời gian: <b id="rabbitTime">30</b>s | Mạng: <span class="ninja-lives" id="rabbitLives">❤️❤️❤️</span></div>
+        <div class="rabbit-field" id="rabbitField">
+          <div class="rabbit-basket" id="rabbitBasket"></div>
+        </div>
+        <button class="game-btn" id="startRabbitBtn">Bắt thỏ ngọc</button>
+      </div>
+
+      <!-- 5. WHACK -->
+      <div class="game-panel" id="panel-whack">
+        <div class="game-meta">Tài lộc: <b id="whackScore">0</b> | Thời gian: <b id="whackTime">20</b>s | Mạng: <span class="ninja-lives" id="whackLives">❤️❤️❤️</span></div>
+        <div class="whack-field" id="whackField">
+          <div class="whack-hole"><div class="whack-mole" data-id="0"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="1"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="2"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="3"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="4"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="5"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="6"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="7"></div></div>
+          <div class="whack-hole"><div class="whack-mole" data-id="8"></div></div>
+        </div>
+        <button class="game-btn" id="startWhackBtn">Bắt đầu đập lì xì</button>
+      </div>
+
+      <!-- 6. BALLOON -->
+      <div class="game-panel" id="panel-balloon">
+        <div class="game-meta">Bóng vỡ: <b id="balloonScore">0</b> | Thời gian: <b id="balloonTime">20</b>s</div>
+        <div class="balloon-field" id="balloonField"></div>
+        <button class="game-btn" id="startBalloonBtn">Thả bóng ước nguyện</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-note">made with love for Thu Trang's birthday</div>
+</div>
+<button class="back-top" id="backTop" title="Về đầu trang">↑</button>
+ 
+<script>
+const MUSIC_SRC = ""; 
+const galleryPhotos = [
+  {src:"images/thutrang.jpg",caption:"Một trong những người tốt đẹp nhất 🌸"},
+  {src:"images/thutrang-2.jpg",caption:"Khoảnh khắc xinh xắn của Trang ✨"},
+  {src:"images/thutrang-3.jpg",caption:"Tuổi mới thật rực rỡ 🤍"},
+  {src:"images/thutrang-4.jpg",caption:"Luôn dịu dàng và đáng yêu 🎀"},
+  {src:"images/thutrang-5.jpg",caption:"Một ngày thật nhiều niềm vui ☀️"},
+  {src:"images/thutrang-6.jpg",caption:"Chúc Chị Trang mọi điều tốt lành ⭐"}
+];
+ 
+const musicToggle=document.getElementById('musicToggle'),bgMusic=document.getElementById('bgMusic');
+let audioFailed=false,musicOn=false,synthCtx=null,synthTimers=[],songTimer=null;
+const happyBirthdayMelody=[
+  [392,.32],[392,.18],[440,.50],[392,.50],[523,.50],[494,.95],
+  [392,.32],[392,.18],[440,.50],[392,.50],[587,.50],[523,.95],
+  [392,.32],[392,.18],[784,.50],[659,.50],[523,.50],[494,.50],[440,.95],
+  [698,.32],[698,.18],[659,.50],[523,.50],[587,.50],[523,1.1]
+];
+if(MUSIC_SRC)bgMusic.src=MUSIC_SRC;
+ 
+function setMusicUi(on){
+  musicOn=on;
+  if(on){ musicToggle.classList.add('on'); musicToggle.textContent = "🎵"; } 
+  else { musicToggle.classList.remove('on'); musicToggle.textContent = "🔇"; }
+}
+function clearSynthTimers(){synthTimers.forEach(clearTimeout);synthTimers=[];if(songTimer){clearTimeout(songTimer);songTimer=null}}
+
+// TĂNG ÂM LƯỢNG CHO MUSIC SYNTH (Web Audio API) LÊN GẤP ĐÔI (0.12 -> 0.25)
+function playTone(freq,time,duration){if(!synthCtx)return;const osc=synthCtx.createOscillator(),gain=synthCtx.createGain(),filter=synthCtx.createBiquadFilter();osc.type='triangle';osc.frequency.value=freq;filter.type='lowpass';filter.frequency.value=1600;gain.gain.setValueAtTime(0,time);gain.gain.linearRampToValueAtTime(.25,time+.025);gain.gain.exponentialRampToValueAtTime(0.001,time+duration);osc.connect(filter);filter.connect(gain);gain.connect(synthCtx.destination);osc.start(time);osc.stop(time+duration+.04)}
+
+function playHappyBirthday(skipFirst=false){if(!musicOn||!synthCtx)return;let offset=skipFirst?happyBirthdayMelody[0][1]:0;happyBirthdayMelody.forEach(([freq,duration],index)=>{if(skipFirst&&index===0)return;const timer=setTimeout(()=>{if(!musicOn)return;const now=synthCtx.currentTime;playTone(freq,now,duration*.82);if(index%2===0)playTone(freq*.5,now+.01,duration*.75)},offset*1000);synthTimers.push(timer);offset+=duration});songTimer=setTimeout(()=>{clearSynthTimers();if(musicOn)playHappyBirthday()},(offset+1.3)*1000)}
+async function startSynth(){const AudioApi=window.AudioContext||window.webkitAudioContext;if(!AudioApi)return false;if(!synthCtx)synthCtx=new AudioApi();await synthCtx.resume();clearSynthTimers();setMusicUi(true);const now=synthCtx.currentTime;playTone(happyBirthdayMelody[0][0],now+.01,happyBirthdayMelody[0][1]);playHappyBirthday(true);return true}
+function stopMusic(){bgMusic.pause();clearSynthTimers();setMusicUi(false)}
+
+// TĂNG ÂM LƯỢNG BG_MUSIC LÊN TỐI ĐA 1.0 (Ban đầu là 0.55)
+async function startMusic(){if(musicOn)return true;try{if(!audioFailed&&MUSIC_SRC){bgMusic.volume=1.0;await bgMusic.play();setMusicUi(true);return true}}catch{}try{return await startSynth()}catch{return false}}
+ 
+musicToggle.addEventListener('click', (e)=>{ e.stopPropagation(); if(musicOn) stopMusic(); else startMusic(); });
+window.addEventListener('load',()=>setTimeout(startMusic,250));
+function unlockMusic(){startMusic().then(ok=>{if(ok||musicOn){['pointerdown','click'].forEach(eventName=>document.removeEventListener(eventName,unlockMusic,true))}})}
+['pointerdown','click'].forEach(eventName=>document.addEventListener(eventName,unlockMusic,true));
+ 
+const heartsEl=document.getElementById('hearts'),heartChars=['❤️','🌸','✨','💛'];for(let i=0;i<12;i++){const h=document.createElement('div');h.className='heart';h.textContent=heartChars[Math.floor(Math.random()*heartChars.length)];h.style.left=Math.random()*100+'%';h.style.fontSize=12+Math.random()*8+'px';h.style.animationDuration=10+Math.random()*8+'s';h.style.animationDelay=Math.random()*10+'s';heartsEl.appendChild(h)}
+ 
+const canvas=document.createElement('canvas');canvas.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:5;';document.body.appendChild(canvas);const ctx=canvas.getContext('2d'),colors=['#D98B8B','#C9A570','#F3D2CE','#FFFFFF','#8BA9B7','#7F9A7A'];let particles=[],animatingFireworks=false;
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}resize();addEventListener('resize',resize);
+function burstFirework(x,y,count=50){for(let i=0;i<count;i++){const angle=Math.random()*Math.PI*2,speed=1.5+Math.random()*4.5;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:60+Math.random()*25,age:0,size:1.5+Math.random()*2.5,color:colors[Math.floor(Math.random()*colors.length)]})}animateFireworks()}
+function animateFireworks(){if(animatingFireworks)return;animatingFireworks=true;function tick(){ctx.clearRect(0,0,canvas.width,canvas.height);particles=particles.filter(p=>p.age<p.life);particles.forEach(p=>{p.age++;p.vy+=.04;p.x+=p.vx;p.y+=p.vy;const alpha=Math.max(0,1-p.age/p.life);ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.restore()});if(particles.length)requestAnimationFrame(tick);else animatingFireworks=false}requestAnimationFrame(tick)}
+function launchFireworksSequence(){[[.50,.30,60],[.25,.25,50],[.75,.25,50]].forEach((b,i)=>setTimeout(()=>burstFirework(canvas.width*b[0],canvas.height*b[1],b[2]),i*350))}
+ 
+window.addEventListener('touchstart', (e) => {
+  if (['BUTTON','INPUT','A'].includes(e.target.tagName) || e.target.closest('.ninja-field') || e.target.closest('.memo-grid') || e.target.closest('.rabbit-field') || e.target.closest('.whack-field') || e.target.closest('.balloon-field')) return;
+  const touch = e.touches[0];const tChars = ['❤️','🌸','✨'];
+  for (let i = 0; i < 4; i++) {
+    const el = document.createElement('div');el.className = 'tap-heart';el.textContent = tChars[Math.floor(Math.random() * tChars.length)];
+    el.style.left = touch.clientX + 'px';el.style.top = touch.clientY + 'px';
+    el.style.setProperty('--vx', (Math.random() - 0.5) * 140 + 'px');el.style.setProperty('--vy', (Math.random() - 0.5) * 140 - 20 + 'px');
+    el.style.setProperty('--rot', (Math.random() - 0.5) * 50 + 'deg');document.body.appendChild(el);
+    setTimeout(() => el.remove(), 700);
+  }
+}, {passive: true});
+ 
+const candleStage=document.getElementById('candleStage'),candles=Array.from(document.querySelectorAll('.candle')),hint=document.getElementById('hint'),photoStage=document.getElementById('photoStage');let blownCount=0,stageRevealed=false;
+candles.forEach(candle=>{candle.addEventListener('click',()=>{if(candle.classList.contains('out')||stageRevealed)return;candle.classList.add('out');blownCount++;for(let i=0;i<2;i++){const smoke = document.createElement('span');smoke.className='smoke rise';smoke.style.animationDelay=i*.1+'s';candle.appendChild(smoke)}if(blownCount<candles.length){hint.textContent=`Còn ${candles.length-blownCount} ngọn nến nữa`;return}stageRevealed=true;hint.textContent='Điều ước đang bay lên...';launchFireworksSequence();setTimeout(()=>{candleStage.classList.add('done');setTimeout(()=>{candleStage.style.display='none';photoStage.classList.add('show')},550)},1600)})});
+ 
+const photo=document.getElementById('photo'),photoCaption=document.getElementById('photoCaption'),galleryDots=document.getElementById('galleryDots');let currentPhoto=0,slideTimer=null;
+function showPhoto(index){
+  currentPhoto=(index+galleryPhotos.length)%galleryPhotos.length;const item=galleryPhotos[currentPhoto];photo.classList.add('fade-out');
+  setTimeout(()=>{photo.src=item.src;photoCaption.textContent=item.caption||'';photo.classList.remove('fade-out');},180);
+  Array.from(galleryDots.children).forEach((dot,i)=>dot.classList.toggle('active',i===currentPhoto));
+}
+function startAutoSlide(){if(slideTimer) clearInterval(slideTimer);if(galleryPhotos.length>1) slideTimer=setInterval(()=>showPhoto(currentPhoto+1),3200)}
+function buildDots(){galleryDots.innerHTML='';galleryPhotos.forEach(()=>{const dot=document.createElement('button');dot.type='button';dot.className='gallery-dot';galleryDots.appendChild(dot)})}
+buildDots();showPhoto(0);startAutoSlide();
+ 
+const toggleBtn=document.getElementById('toggleBtn'),letterCard=document.getElementById('letterCard'),signoff=document.getElementById('signoff'),wishBox=document.getElementById('wishBox');let opened=false;
+const paragraphs=['Hôm nay là sinh nhật chị Trang, em muốn gửi đến chị một lời chúc thật chân thành. Cảm ơn chị vì đã luôn là một người chị dễ thương, ấm áp và mang lại cho cảm giác rất dịu dàng. Với em, được quen biết và có chị trong những khoảnh khắc này là một điều rất đáng quý.','Em chúc chị tuổi mới luôn mạnh khỏe, luôn vui vẻ và gặp thật nhiều may mắn. Mong những điều chị đang cố gắng, đang mong chờ và đang ấp ủ sẽ dần thành hiện thực theo cách đẹp nhất. Dù có ngày mệt mỏi hay áp lực, em mong chị vẫn nhớ rằng chị xứng đáng được yêu thương, được lắng nghe và được hạnh phúc.','Chúc chị Trang sinh nhật thật vui, nhận được thật nhiều bất ngờ đáng yêu, luôn giữ nụ cười xinh đẹp của mình và có một tuổi mới rực rỡ hơn cả mong đợi. Em luôn quý chị rất nhiều! ❤️'];
+function playPopSound(){if(!synthCtx)return;const now=synthCtx.currentTime;const osc=synthCtx.createOscillator(),g=synthCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(850,now);g.gain.setValueAtTime(0.015,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.03);osc.connect(g);g.connect(synthCtx.destination);osc.start();osc.stop(now+0.04)}
+
+function typeInto(el,text,speed){
+  return new Promise(resolve=>{
+    let i=0;const cursor=document.createElement('span');cursor.className='cursor-blink';el.appendChild(cursor);
+    const iv=setInterval(()=>{
+      if(i<text.length){
+        cursor.insertAdjacentText('beforebegin',text[i]);
+        if(text[i]!==' '&&i%2===0) playPopSound();
+        i++;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'auto' });
+      }else{clearInterval(iv);cursor.remove();resolve()}
+    },speed)
+  })
+}
+
+async function playLetter(){
+  const els=[document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')];
+  for(let i=0; i<paragraphs.length; i++) await typeInto(els[i],paragraphs[i],35);
+  signoff.classList.add('show');wishBox.classList.add('show');
+  setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 100);
+}
+
+const backTop=document.getElementById('backTop');
+toggleBtn.addEventListener('click',(e)=>{
+  const rect = toggleBtn.getBoundingClientRect();burstFirework(rect.left + rect.width/2, rect.top + rect.height/2, 15);
+  const isShowing=letterCard.classList.toggle('show');toggleBtn.textContent=isShowing?'💌 Đóng thư chúc':'💌 Mở thư chúc từ Thế Anh';
+  if(isShowing){backTop.classList.add('show');if(!opened){opened=true;playLetter()}}
+  else if(!document.getElementById('gamesCard').classList.contains('show')) backTop.classList.remove('show');
+});
+ 
+const wishInput=document.getElementById('wishInput'),wishBtn=document.getElementById('wishBtn');
+function sendWish(){
+  const wish=wishInput.value.trim();if(!wish){wishInput.focus();return} wishInput.blur();
+  const rect=wishInput.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2,star=document.createElement('div');
+  star.className='wish-star';star.textContent=wish;star.style.left=x+'px';star.style.top=y+'px';document.body.appendChild(star);
+  for(let i=0;i<12;i++){const tiny=document.createElement('span');tiny.className='tiny-star';tiny.textContent='✨';tiny.style.left=x+(Math.random()-.5)*80+'px';tiny.style.top=y+(Math.random()-.5)*20+'px';tiny.style.setProperty('--tx',(Math.random()-.5)*120+'px');tiny.style.setProperty('--ty',-(60+Math.random()*120)+'px');document.body.appendChild(tiny);setTimeout(()=>tiny.remove(),1800)}
+  burstFirework(x,Math.max(80,y-140),30);wishInput.value='';setTimeout(()=>star.remove(),4300);
+}
+wishBtn.addEventListener('click',sendWish);
+wishInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendWish()});
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ===================================================
+   HỆ THỐNG TRÒ CHƠI
+   =================================================== */
+const gamesToggleBtn = document.getElementById('gamesToggleBtn');
+const gamesCard = document.getElementById('gamesCard');
+gamesToggleBtn.addEventListener('click', () => {
+  const isShowing = gamesCard.classList.toggle('show');
+  gamesToggleBtn.textContent = isShowing ? '🎮 Đóng khu vui chơi' : '🎮 Khu vui chơi sinh nhật';
+  if(isShowing) {
+    backTop.classList.add('show');
+    setTimeout(() => gamesCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
+  } else if(!letterCard.classList.contains('show')) { backTop.classList.remove('show'); }
+});
+
+const tabs = document.querySelectorAll('.game-tab');
+const panels = document.querySelectorAll('.game-panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(`panel-${tab.dataset.game}`).classList.add('active');
+  });
+});
+
+// 1. STRAWBERRY FRUIT NINJA
+const ninjaField = document.getElementById('ninjaField'), startNinjaBtn = document.getElementById('startNinjaBtn');
+const ninjaScoreEl = document.getElementById('ninjaScore'), ninjaTimeEl = document.getElementById('ninjaTime'), ninjaLivesEl = document.getElementById('ninjaLives');
+const slashCanvas = document.getElementById('slashCanvas'), sCtx = slashCanvas.getContext('2d');
+let ninjaScore = 0, ninjaTime = 20, ninjaLives = 3, ninjaInterval = null, ninjaTimerInterval = null, ninjaActive = false;
+let slashPoints = [], isSlashing = false;
+const ninjaFruits = ['🍓','🍋','🍇','🍎','🍉'];
+
+function resizeSlashCanvas() { slashCanvas.width = ninjaField.clientWidth; slashCanvas.height = ninjaField.clientHeight; }
+window.addEventListener('resize', resizeSlashCanvas); setTimeout(resizeSlashCanvas, 300);
+
+function updateNinjaLivesUi() { ninjaLivesEl.textContent = '❤️'.repeat(ninjaLives) + '🖤'.repeat(3 - ninjaLives); }
+
+function drawSlashLine() {
+  sCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
+  if (slashPoints.length < 2) return;
+  sCtx.strokeStyle = '#ffffff'; sCtx.lineWidth = 5; sCtx.lineCap = 'round'; sCtx.lineJoin = 'round';
+  sCtx.shadowBlur = 14; sCtx.shadowColor = '#FF4A75';
+  sCtx.beginPath(); sCtx.moveTo(slashPoints[0].x, slashPoints[0].y);
+  for (let i = 1; i < slashPoints.length; i++) sCtx.lineTo(slashPoints[i].x, slashPoints[i].y);
+  sCtx.stroke(); sCtx.shadowBlur = 0; 
+}
+
+function checkFruitIntersection(clientX, clientY) {
+  if (!ninjaActive) return;
+  const elements = document.elementsFromPoint(clientX, clientY);
+  elements.forEach(el => {
+    if (el.classList.contains('ninja-fruit') && !el.dataset.sliced) {
+      el.dataset.sliced = "true";
+      const rect = el.getBoundingClientRect();
+      const fRect = ninjaField.getBoundingClientRect();
+      const localX = rect.left - fRect.left + rect.width / 2;
+      const localY = rect.top - fRect.top + rect.height / 2;
+
+      if (el.textContent === '💣') { 
+        ninjaLives--; updateNinjaLivesUi(); playPopSound();
+        burstFirework(rect.left + 15, rect.top + 15, 25); el.remove();
+        if(ninjaLives <= 0) stopNinjaGame(true);
+      } else { 
+        ninjaScore++; ninjaScoreEl.textContent = ninjaScore; playPopSound();
+        const leftHalf = document.createElement('div'), rightHalf = document.createElement('div');
+        leftHalf.className = rightHalf.className = 'fruit-half';
+        leftHalf.textContent = rightHalf.textContent = el.textContent;
+        leftHalf.style.left = rightHalf.style.left = localX + 'px';
+        leftHalf.style.top = localY + 'px';
+        leftHalf.style.setProperty('--mx', '-45px'); leftHalf.style.setProperty('--my', '-15px'); leftHalf.style.setProperty('--mr', '-50deg');
+        rightHalf.style.setProperty('--mx', '45px'); rightHalf.style.setProperty('--my', '-15px'); rightHalf.style.setProperty('--mr', '50deg');
+        ninjaField.appendChild(leftHalf); ninjaField.appendChild(rightHalf);
+        burstFirework(rect.left + 15, rect.top + 15, 8); el.remove();
+        setTimeout(() => { leftHalf.remove(); rightHalf.remove(); }, 600);
+      }
+    }
+  });
+}
+
+function handleSlashMove(clientX, clientY) {
+  if (!ninjaActive) return;
+  const rect = ninjaField.getBoundingClientRect();
+  const x = clientX - rect.left; const y = clientY - rect.top;
+  slashPoints.push({x, y}); if (slashPoints.length > 8) slashPoints.shift();
+  drawSlashLine(); checkFruitIntersection(clientX, clientY);
+}
+
+ninjaField.addEventListener('mousedown', (e) => { isSlashing = true; slashPoints = []; resizeSlashCanvas(); });
+ninjaField.addEventListener('mousemove', (e) => { if (isSlashing) handleSlashMove(e.clientX, e.clientY); });
+window.addEventListener('mouseup', () => { isSlashing = false; sCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height); });
+ninjaField.addEventListener('touchstart', (e) => { isSlashing = true; slashPoints = []; resizeSlashCanvas(); }, {passive: true});
+ninjaField.addEventListener('touchmove', (e) => { if (isSlashing && e.touches.length > 0) handleSlashMove(e.touches[0].clientX, e.touches[0].clientY); }, {passive: true});
+ninjaField.addEventListener('touchend', () => { sCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height); });
+
+function spawnNinjaGroup() {
+  if(!ninjaActive) return;
+  const count = Math.floor(Math.random() * 4) + 1;
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      if(!ninjaActive) return;
+      const f = document.createElement('div'); f.className = 'ninja-fruit';
+      const isBomb = Math.random() < 0.2;
+      f.textContent = isBomb ? '💣' : ninjaFruits[Math.floor(Math.random() * ninjaFruits.length)];
+      f.style.left = Math.random() * (ninjaField.clientWidth - 40) + 'px';
+      ninjaField.appendChild(f);
+      setTimeout(() => { if(f.parentNode) f.remove(); }, 2400);
+    }, i * 150);
+  }
+}
+
+function stopNinjaGame(isGameOverByLives = false) {
+  clearInterval(ninjaInterval); clearInterval(ninjaTimerInterval); ninjaActive = false;
+  startNinjaBtn.disabled = false; startNinjaBtn.textContent = 'Chơi lại'; sCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
+  if(isGameOverByLives) alert(`💥 Ôi chạm phải bom nổ hết tim rồi! Chúc chị Trang may mắn lần sau nha! Điểm: ${ninjaScore}`);
+  else alert(`🍓 Quá xuất sắc! Chị Trang đã càn quét chém đôi được tất cả ${ninjaScore} trái cây ngọt ngào!`);
+}
+
+startNinjaBtn.addEventListener('click', () => {
+  resizeSlashCanvas(); ninjaScore = 0; ninjaTime = 20; ninjaLives = 3; ninjaActive = true;
+  ninjaScoreEl.textContent = 0; ninjaTimeEl.textContent = ninjaTime; updateNinjaLivesUi();
+  startNinjaBtn.disabled = true; startNinjaBtn.textContent = 'Quét tay liên tục chém hoa quả!';
+  ninjaInterval = setInterval(spawnNinjaGroup, 800);
+  ninjaTimerInterval = setInterval(() => {
+    ninjaTime--; ninjaTimeEl.textContent = ninjaTime;
+    if(ninjaTime <= 0) stopNinjaGame(false);
+  }, 1000);
+});
+
+// 2. HEART MEMORY GAME
+const memoGrid = document.getElementById('memoGrid'), startMemoBtn = document.getElementById('startMemoBtn');
+const memoScoreEl = document.getElementById('memoScore'), memoTimeEl = document.getElementById('memoTime');
+let memoIcons = ['❤️','🌸','🎀','💎','🎈','🐱','❤️','🌸','🎀','💎','🎈','🐱'];
+let flippedCards = [], memoScore = 0, memoTime = 30, memoTimerInterval = null, memoActive = false;
+
+function initMemoGame() {
+  memoGrid.innerHTML = ''; flippedCards = []; memoIcons.sort(() => Math.random() - 0.5);
+  memoIcons.forEach((icon, idx) => {
+    const card = document.createElement('div'); card.className = 'memo-card'; card.dataset.icon = icon; card.dataset.id = idx; card.textContent = icon;
+    card.addEventListener('click', () => {
+      if(!memoActive || card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) return;
+      card.classList.add('flipped'); flippedCards.push(card); playPopSound();
+      if(flippedCards.length === 2) {
+        const [c1, c2] = flippedCards;
+        if(c1.dataset.icon === c2.dataset.icon) {
+          setTimeout(() => {
+            c1.classList.add('matched'); c2.classList.add('matched'); flippedCards = []; memoScore++; memoScoreEl.textContent = memoScore;
+            const r = c2.getBoundingClientRect(); burstFirework(r.left, r.top, 10);
+            if(memoScore === 6) { clearInterval(memoTimerInterval); memoActive = false; startMemoBtn.disabled = false; startMemoBtn.textContent = 'Chơi lại'; launchFireworksSequence(); alert(`❤️ Trí nhớ siêu phàm! Chị Trang xuất sắc ghép đúng hết các cặp hình!`); }
+          }, 300);
+        } else { setTimeout(() => { c1.classList.remove('flipped'); c2.classList.remove('flipped'); flippedCards = []; }, 800); }
+      }
+    });
+    memoGrid.appendChild(card);
+  });
+}
+startMemoBtn.addEventListener('click', () => {
+  memoScore = 0; memoTime = 30; memoActive = true; memoScoreEl.textContent = 0; memoTimeEl.textContent = memoTime;
+  startMemoBtn.disabled = true; startMemoBtn.textContent = 'Hãy lật thẻ hình!'; initMemoGame();
+  if(memoTimerInterval) clearInterval(memoTimerInterval);
+  memoTimerInterval = setInterval(() => {
+    memoTime--; memoTimeEl.textContent = memoTime;
+    if(memoTime <= 0) { clearInterval(memoTimerInterval); memoActive = false; startMemoBtn.disabled = false; startMemoBtn.textContent = 'Chơi lại'; alert(`⏱️ Hết giờ rồi! Chị Trang đạt được ${memoScore}/6 cặp.`); }
+  }, 1000);
+});
+initMemoGame();
+
+// 3. LUCKY GIFT
+const gifts = document.querySelectorAll('.gift-box'), giftResult = document.getElementById('giftResult'), resetGiftBtn = document.getElementById('resetGiftBtn');
+const giftWishes = [
+  "🎁 Tuổi mới chúc chị Trang nhan sắc thăng hoa, rực rỡ bùng nổ! 🌟",
+  "🎁 Quà may mắn: Chúc chị công danh hanh thông, ví tiền rủng rỉnh! 💎",
+  "🎁 Chúc chị luôn tràn ngập niềm vui, hạnh phúc và bình an che chở! 🌸",
+  "🎁 Chúc chị Trang luôn giữ nụ cười tỏa nắng đáng yêu này nhé! ☀️",
+  "🎁 Một năm mới vạn điều như ý, gặp được toàn những điều tốt đẹp! ✨",
+  "🎁 Chúc người chị siêu dễ mến của em luôn hạnh phúc và may mắn! 🤍"
+];
+gifts.forEach(gift => {
+  gift.addEventListener('click', () => {
+    if(giftResult.textContent !== "") return;
+    playPopSound(); gift.textContent = "🔓";
+    const picked = giftWishes[Math.floor(Math.random() * giftWishes.length)]; giftResult.textContent = picked;
+    const r = gift.getBoundingClientRect(); burstFirework(r.left+20, r.top+20, 25); resetGiftBtn.style.display = "inline-flex";
+  });
+});
+resetGiftBtn.addEventListener('click', () => { gifts.forEach(g => g.textContent = "🎁"); giftResult.textContent = ""; resetGiftBtn.style.display = "none"; });
+
+// 4. CATCH RABBIT
+const rabbitField = document.getElementById('rabbitField'), rabbitBasket = document.getElementById('rabbitBasket'), startRabbitBtn = document.getElementById('startRabbitBtn');
+const rabbitScoreEl = document.getElementById('rabbitScore'), rabbitTimeEl = document.getElementById('rabbitTime'), rabbitLivesEl = document.getElementById('rabbitLives');
+let rabbitScore = 0, rabbitTime = 30, rabbitLives = 3, rabbitSpawnInterval = null, rabbitTimerInterval = null, rabbitActive = false;
+
+function updateRabbitLivesUi() { rabbitLivesEl.textContent = '❤️'.repeat(rabbitLives) + '🖤'.repeat(3 - rabbitLives); }
+
+const moveBasket = (clientX) => {
+  if(!rabbitActive) return;
+  const rect = rabbitField.getBoundingClientRect();
+  let targetX = clientX - rect.left - (rabbitBasket.clientWidth / 2);
+  if (targetX < 0) targetX = 0; if (targetX > rect.width - rabbitBasket.clientWidth) targetX = rect.width - rabbitBasket.clientWidth;
+  rabbitBasket.style.left = targetX + 'px';
+};
+rabbitField.addEventListener('touchmove', (e) => { if(e.touches.length > 0) { e.preventDefault(); moveBasket(e.touches[0].clientX); } }, {passive: false});
+rabbitField.addEventListener('mousemove', (e) => moveBasket(e.clientX));
+
+function spawnFallingRabbit() {
+  if(!rabbitActive) return;
+  const r = document.createElement('div'); r.className = 'falling-rabbit';
+  const isGood = Math.random() > 0.3; r.textContent = isGood ? '🐰' : '💣';
+  r.style.left = Math.random() * (rabbitField.clientWidth - 30) + 'px'; r.style.top = '0px';
+  const speed = 2.4 + Math.random() * 0.7; r.style.animationDuration = speed + 's';
+  rabbitField.appendChild(r);
+
+  const checkCatch = setInterval(() => {
+    if(!r.parentNode || !rabbitActive) { clearInterval(checkCatch); return; }
+    
+    const bRect = rabbitBasket.getBoundingClientRect(); 
+    const rRect = r.getBoundingClientRect();
+    const fRect = rabbitField.getBoundingClientRect();
+    
+    const rBottomLocal = rRect.bottom - fRect.top;
+    const rLeftLocal = rRect.left - fRect.left;
+    const bTopLocal = bRect.top - fRect.top;
+    const bLeftLocal = bRect.left - fRect.left;
+
+    if(rBottomLocal >= bTopLocal - 5 && rBottomLocal <= bTopLocal + 20) {
+      if(rLeftLocal + 15 >= bLeftLocal && rLeftLocal - 15 <= bLeftLocal + bRect.width) {
+        clearInterval(checkCatch); r.remove();
+        if(isGood) { 
+          rabbitScore++; rabbitScoreEl.textContent = rabbitScore; playPopSound(); 
+          burstFirework(rRect.left + 10, rRect.top + 10, 8); 
+        } else { 
+          rabbitLives--; updateRabbitLivesUi(); playPopSound();
+          if(rabbitLives <= 0) stopRabbitGame(true);
+        }
+      }
+    }
+  }, 30);
+  
+  setTimeout(() => { clearInterval(checkCatch); if(r.parentNode) r.remove(); }, speed * 1000);
+}
+
+function stopRabbitGame(isGameOver = false) {
+  clearInterval(rabbitSpawnInterval); clearInterval(rabbitTimerInterval); rabbitActive = false;
+  startRabbitBtn.disabled = false; startRabbitBtn.textContent = 'Chơi lại';
+  if(isGameOver) alert(`💣 Ôi chị Trang hứng phải bom nổ mất hết tim rồi! Điểm thỏ: ${rabbitScore}`);
+  else alert(`🐰 Hết 30 giây thời gian! Chị Trang đã giải cứu xuất sắc được ${rabbitScore} chú thỏ ngọc an lành!`);
+}
+
+startRabbitBtn.addEventListener('click', () => {
+  rabbitScore = 0; rabbitTime = 30; rabbitLives = 3; rabbitActive = true;
+  rabbitScoreEl.textContent = 0; rabbitTimeEl.textContent = rabbitTime; updateRabbitLivesUi();
+  startRabbitBtn.disabled = true; startRabbitBtn.textContent = 'Di chuyển giỏ hứng Thỏ nhé!';
+  rabbitSpawnInterval = setInterval(spawnFallingRabbit, 650);
+  rabbitTimerInterval = setInterval(() => {
+    rabbitTime--; rabbitTimeEl.textContent = rabbitTime;
+    if(rabbitTime <= 0) stopRabbitGame(false);
+  }, 1000);
+});
+
+// 5. WHACK
+const whackMoles = document.querySelectorAll('.whack-mole'), startWhackBtn = document.getElementById('startWhackBtn');
+const whackScoreEl = document.getElementById('whackScore'), whackTimeEl = document.getElementById('whackTime'), whackLivesEl = document.getElementById('whackLives');
+let whackScore = 0, whackTime = 20, whackLives = 3, whackActive = false, whackTimerInt = null, whackSpawnInt = null;
+const whackTypes = ['🧧', '🧧', '🧧', '👑', '💣'];
+
+function updateWhackLivesUi() { whackLivesEl.textContent = '❤️'.repeat(whackLives) + '🖤'.repeat(3 - whackLives); }
+
+function popMole() {
+  if(!whackActive) return;
+  const targetHoleIdx = Math.floor(Math.random() * whackMoles.length);
+  const mole = whackMoles[targetHoleIdx];
+  if(mole.classList.contains('up')) return;
+  
+  mole.textContent = whackTypes[Math.floor(Math.random() * whackTypes.length)];
+  mole.classList.add('up');
+  setTimeout(() => { mole.classList.remove('up'); }, 1000 + Math.random() * 400);
+}
+
+whackMoles.forEach(mole => {
+  const triggerWhack = (e) => {
+    if(!whackActive || !mole.classList.contains('up')) return;
+    mole.classList.remove('up'); playPopSound();
+    const rect = mole.getBoundingClientRect();
+    
+    if (mole.textContent === '🧧') { whackScore += 2; burstFirework(rect.left+15, rect.top+15, 6); } 
+    else if (mole.textContent === '👑') { whackScore += 5; launchFireworksSequence(); } 
+    else if (mole.textContent === '💣') { 
+      whackLives--; updateWhackLivesUi(); burstFirework(rect.left+15, rect.top+15, 15);
+      if(whackLives <= 0) stopWhackGame(true);
+    }
+    whackScoreEl.textContent = whackScore;
+  };
+  mole.addEventListener('mousedown', triggerWhack);
+  mole.addEventListener('touchstart', (e) => { e.preventDefault(); triggerWhack(); }, {passive: false});
+});
+
+function stopWhackGame(isGameOverByLives = false) {
+  clearInterval(whackSpawnInt); clearInterval(whackTimerInt); whackActive = false;
+  whackMoles.forEach(m => m.classList.remove('up')); startWhackBtn.disabled = false; startWhackBtn.textContent = 'Chơi lại';
+  if(isGameOverByLives) alert(`💣 Ôi nổ tung rồi! Đập phải bom 3 lần mất hết tim rồi chị Trang ơi! Điểm đạt được: ${whackScore}`);
+  else alert(`🧧 Kết thúc thời gian! Chị Trang thu hoạch được ${whackScore} điểm tài lộc may mắn!`);
+}
+
+startWhackBtn.addEventListener('click', () => {
+  whackScore = 0; whackTime = 20; whackLives = 3; whackActive = true; 
+  whackScoreEl.textContent = 0; whackTimeEl.textContent = whackTime; updateWhackLivesUi();
+  startWhackBtn.disabled = true; startWhackBtn.textContent = 'Đập nhanh tay nhận quà!';
+  whackSpawnInt = setInterval(popMole, 500);
+  whackTimerInt = setInterval(() => {
+    whackTime--; whackTimeEl.textContent = whackTime;
+    if(whackTime <= 0) stopWhackGame(false);
+  }, 1000);
+});
+
+// 6. BALLOON
+const balloonField = document.getElementById('balloonField'), startBalloonBtn = document.getElementById('startBalloonBtn');
+const balloonScoreEl = document.getElementById('balloonScore'), balloonTimeEl = document.getElementById('balloonTime');
+let balloonScore = 0, balloonTime = 20, balloonActive = false, balloonTimerInt = null, balloonSpawnInt = null;
+
+const bColors = ['#FF6B6B', '#4D96FF', '#6BCB77', '#FFD93D', '#9B51E0', '#FF8AAE'];
+const bWishes = ["Hạnh phúc nha Chị Trang! 🌸", "Tuổi mới rực rỡ bùng nổ! ✨", "Vạn sự hanh thông! 💎", "Luôn tươi trẻ xinh xắn! 🤍", "Tiền tài rủng rỉnh! 💵", "Ngập tràn may mắn! ☀️", "Bình an che chở! 🎀"];
+
+function spawnBalloon() {
+  if(!balloonActive) return;
+  const b = document.createElement('div'); b.className = 'balloon';
+  b.textContent = '🎈'; b.style.color = bColors[Math.floor(Math.random() * bColors.length)];
+  b.style.left = Math.random() * (balloonField.clientWidth - 40) + 'px';
+  
+  const speed = 2.4 + Math.random() * 1.4; b.style.setProperty('--speed', speed + 's');
+  b.style.setProperty('--drift', (Math.random() - 0.5) * 60 + 'px');
+  balloonField.appendChild(b);
+
+  const triggerPop = (e) => {
+    if(!balloonActive) return;
+    const rect = balloonField.getBoundingClientRect();
+    const touchX = e.clientX ? e.clientX - rect.left : e.touches[0].clientX - rect.left;
+    const touchY = e.clientY ? e.clientY - rect.top : e.touches[0].clientY - rect.top;
+    
+    b.remove(); balloonScore++; balloonScoreEl.textContent = balloonScore; playPopSound();
+    
+    const w = document.createElement('div'); w.className = 'balloon-wish-fly';
+    w.textContent = bWishes[Math.floor(Math.random() * bWishes.length)];
+    w.style.left = touchX + 'px'; w.style.top = touchY + 'px';
+    balloonField.appendChild(w);
+    
+    burstFirework(e.clientX || e.touches[0].clientX, e.clientY || e.touches[0].clientY, 8);
+    setTimeout(() => w.remove(), 2100);
+  };
+
+  b.addEventListener('mousedown', triggerPop);
+  b.addEventListener('touchstart', (e) => { e.preventDefault(); triggerPop(e); }, {passive: false});
+  setTimeout(() => { if(b.parentNode) b.remove(); }, speed * 1000);
+}
+
+startBalloonBtn.addEventListener('click', () => {
+  balloonScore = 0; balloonTime = 20; balloonActive = true; balloonScoreEl.textContent = 0; balloonTimeEl.textContent = balloonTime;
+  balloonField.innerHTML = ''; startBalloonBtn.disabled = true; startBalloonBtn.textContent = 'Chạm nổ bóng gửi ước nguyện!';
+  balloonSpawnInt = setInterval(spawnBalloon, 450);
+  balloonTimerInt = setInterval(() => {
+    balloonTime--; balloonTimeEl.textContent = balloonTime;
+    if(balloonTime <= 0) {
+      clearInterval(balloonSpawnInt); clearInterval(balloonTimerInt); balloonActive = false;
+      startBalloonBtn.disabled = false; startBalloonBtn.textContent = 'Thả lại bóng';
+      alert(`🎈 Ngọc ngào quá! Chị Trang đã bóp nổ được ${balloonScore} bong bóng điều ước rồi!`);
+    }
+  }, 1000);
+});
+</script>
+</body>
+</html>
